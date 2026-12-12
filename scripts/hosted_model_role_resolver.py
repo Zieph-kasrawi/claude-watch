@@ -197,7 +197,7 @@ def _write_state(state_file: Path, state: dict) -> None:
 
 
 def _now() -> datetime.datetime:
-    return datetime.datetime.now(datetime.UTC)
+    return datetime.datetime.now(datetime.timezone.utc)
 
 
 def resolve_model_id(
