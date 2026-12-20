@@ -220,6 +220,15 @@ The fully-filled `report.md` is what Step 4.4 files. Do not skip the fill — em
 
 The "different angle" path lets the user watch a video for one reason and, on the way out, file it under the reason it turned out to be useful for.
 
+**Step 4.5 — Offer to turn a technique into a skill, only on yes.** Skip this step unless the video teaches a repeatable technique the user could reuse as a skill, and skip it in a headless run. Ask once with `AskUserQuestion`: "This video teaches <technique>. Draft a skill from it?" with **Yes, draft it** and **No**. On "No" write nothing. On "Yes":
+
+1. Check the installed skills first (`~/.claude/skills/`, plugin skills): if one already covers the technique, propose improving that skill instead and stop.
+2. Draft the skill under the user's skills directory, named by what it does (a person new to the team must know what it is from the name alone), with a description that says when to use it, and every claim sourced to the video's timestamps or marked as the speaker's.
+3. Leave it invocable by name only: add `"<skill-name>": "name-only"` to `skillOverrides` in the user's settings, so its description costs nothing in every session's skill listing until the user turns it on.
+4. Say in chat which files were written and that the skill is name-only until they switch it on.
+
+The video stays research either way: drafting a skill never changes what Step 4.4 filed.
+
 **Step 5 — clean up.** The script prints a working directory at the end. Whether or not the report was saved, the working directory holds only working copies: if the user isn't going to ask follow-ups, delete it with `rm -rf <dir>`; if they might, leave it in place.
 
 ## Transcription
